@@ -1,6 +1,6 @@
 ---
 name: google-hotels-reviews
-description: "Read normalized Google Hotels reviews for a listing, with native rating scales preserved. Use when a user wants ratings or guest feedback for a Google Hotels place. Powered by ScoutingAPI."
+description: "Read normalized Google Hotels reviews for a listing, with native rating scales preserved. Use when a user wants ratings or guest feedback for a listing on Google Hotels. Powered by ScoutingAPI."
 version: "1.0.0"
 license: MIT-0
 author: ScoutingAPI

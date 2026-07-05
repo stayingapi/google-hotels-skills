@@ -1,6 +1,6 @@
 ---
 name: google-hotels-availability
-description: "Check day-by-day Google Hotels availability (the booking calendar) for a known listing over a date window. Use when a user asks whether a Google Hotels place is open on specific dates. Powered by ScoutingAPI."
+description: "Check day-by-day Google Hotels availability (the booking calendar) for a known listing over a date window. Use when a user asks whether a listing on Google Hotels is open on specific dates. Powered by ScoutingAPI."
 version: "1.0.0"
 license: MIT-0
 author: ScoutingAPI

@@ -15,12 +15,12 @@
     {
       "name": "google-hotels-availability",
       "path": "skills/google-hotels-availability",
-      "description": "Check day-by-day Google Hotels availability (the booking calendar) for a known listing over a date window. Use when a user asks whether a Google Hotels place is open on specific dates. Powered by ScoutingAPI."
+      "description": "Check day-by-day Google Hotels availability (the booking calendar) for a known listing over a date window. Use when a user asks whether a listing on Google Hotels is open on specific dates. Powered by ScoutingAPI."
     },
     {
       "name": "google-hotels-reviews",
       "path": "skills/google-hotels-reviews",
-      "description": "Read normalized Google Hotels reviews for a listing, with native rating scales preserved. Use when a user wants ratings or guest feedback for a Google Hotels place. Powered by ScoutingAPI."
+      "description": "Read normalized Google Hotels reviews for a listing, with native rating scales preserved. Use when a user wants ratings or guest feedback for a listing on Google Hotels. Powered by ScoutingAPI."
     },
     {
       "name": "google-hotels-prices",
