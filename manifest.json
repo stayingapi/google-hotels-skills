@@ -1,41 +1,41 @@
 {
   "name": "google-hotels-skills",
   "version": "1.0.0",
-  "description": "Agent skills for Google Hotels data (search, availability, prices, cross-OTA comparison, reviews) via ScoutingAPI.",
-  "author": "ScoutingAPI",
-  "homepage": "https://scoutingapi.com",
-  "repository": "https://github.com/scoutingapi/google-hotels-skills",
+  "description": "Agent skills for Google Hotels data (search, availability, prices, cross-OTA comparison, reviews) via StayingAPI.",
+  "author": "StayingAPI",
+  "homepage": "https://stayingapi.com",
+  "repository": "https://github.com/stayingapi/google-hotels-skills",
   "license": "MIT-0",
   "skills": [
     {
       "name": "google-hotels-search",
       "path": "skills/google-hotels-search",
-      "description": "Search live Google Hotels stays by location, dates and occupancy, returned in one unified schema alongside every other booking platform. Use when a user wants to find Google Hotels listings. Powered by the ScoutingAPI REST API / MCP server."
+      "description": "Search live Google Hotels stays by location, dates and occupancy, returned in one unified schema alongside every other booking platform. Use when a user wants to find Google Hotels listings. Powered by the StayingAPI REST API / MCP server."
     },
     {
       "name": "google-hotels-availability",
       "path": "skills/google-hotels-availability",
-      "description": "Check day-by-day Google Hotels availability (the booking calendar) for a known listing over a date window. Use when a user asks whether a listing on Google Hotels is open on specific dates. Powered by ScoutingAPI."
+      "description": "Check day-by-day Google Hotels availability (the booking calendar) for a known listing over a date window. Use when a user asks whether a listing on Google Hotels is open on specific dates. Powered by StayingAPI."
     },
     {
       "name": "google-hotels-reviews",
       "path": "skills/google-hotels-reviews",
-      "description": "Read normalized Google Hotels reviews for a listing, with native rating scales preserved. Use when a user wants ratings or guest feedback for a listing on Google Hotels. Powered by ScoutingAPI."
+      "description": "Read normalized Google Hotels reviews for a listing, with native rating scales preserved. Use when a user wants ratings or guest feedback for a listing on Google Hotels. Powered by StayingAPI."
     },
     {
       "name": "google-hotels-prices",
       "path": "skills/google-hotels-prices",
-      "description": "Get a real Google Hotels price quote for a listing and dates, and compare that property across booking platforms for the cheapest rate. Use for \"how much is this Google Hotels place\" or \"is it cheaper elsewhere\". Powered by ScoutingAPI."
+      "description": "Get a real Google Hotels price quote for a listing and dates, and compare that property across booking platforms for the cheapest rate. Use for \"how much is this Google Hotels place\" or \"is it cheaper elsewhere\". Powered by StayingAPI."
     },
     {
       "name": "google-hotels-full",
       "path": "skills/google-hotels-full",
-      "description": "Complete Google Hotels toolkit — search, availability, listing detail, price, cross-OTA price comparison and reviews, all in one unified schema. Install this when an agent needs broad Google Hotels coverage. Powered by ScoutingAPI."
+      "description": "Complete Google Hotels toolkit — search, availability, listing detail, price, cross-OTA price comparison and reviews, all in one unified schema. Install this when an agent needs broad Google Hotels coverage. Powered by StayingAPI."
     },
     {
       "name": "google-hotels-compare",
       "path": "skills/google-hotels-compare",
-      "description": "Compare one hotel across booking platforms via the Google Hotels backbone — every OTA rate plus a computed min and median. Use for \"cheapest way to book this hotel\". Powered by ScoutingAPI."
+      "description": "Compare one hotel across booking platforms via the Google Hotels backbone — every OTA rate plus a computed min and median. Use for \"cheapest way to book this hotel\". Powered by StayingAPI."
     }
   ]
 }

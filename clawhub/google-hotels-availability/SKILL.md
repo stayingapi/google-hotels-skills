@@ -1,20 +1,20 @@
 ---
 name: google-hotels-availability
-description: "Check day-by-day Google Hotels availability (the booking calendar) for a known listing over a date window. Use when a user asks whether a listing on Google Hotels is open on specific dates. Powered by ScoutingAPI."
+description: "Check day-by-day Google Hotels availability (the booking calendar) for a known listing over a date window. Use when a user asks whether a listing on Google Hotels is open on specific dates. Powered by StayingAPI."
 version: "1.0.0"
 license: MIT-0
-author: ScoutingAPI
-homepage: https://scoutingapi.com
-repository: https://github.com/scoutingapi/google-hotels-skills
+author: StayingAPI
+homepage: https://stayingapi.com
+repository: https://github.com/stayingapi/google-hotels-skills
 user-invocable: true
-compatibility: Requires internet access to reach api.scoutingapi.com. No additional runtimes or dependencies needed.
+compatibility: Requires internet access to reach api.stayingapi.com. No additional runtimes or dependencies needed.
 required_environment_variables:
-  - name: SCOUTINGAPI_KEY
-    prompt: Your ScoutingAPI key (starts with scout_)
-    help: Free key at https://scoutingapi.com/signup — no card. A scout_test_ sandbox key returns fixtures at zero cost.
+  - name: STAYINGAPI_KEY
+    prompt: Your StayingAPI key (starts with stay_)
+    help: Free key at https://stayingapi.com/signup — no card. A stay_test_ sandbox key returns fixtures at zero cost.
     required_for: all API requests
 tags: ["google-hotels", "google-hotels-api", "availability", "calendar", "travel", "accommodation"]
-metadata: {"openclaw":{"emoji":"📅","requires":{"env":["SCOUTINGAPI_KEY"]},"primaryEnv":"SCOUTINGAPI_KEY","homepage":"https://scoutingapi.com"},"hermes":{"tags":["google-hotels","google-hotels-api","availability","calendar","travel","accommodation"],"category":"travel"}}
+metadata: {"openclaw":{"emoji":"📅","requires":{"env":["STAYINGAPI_KEY"]},"primaryEnv":"STAYINGAPI_KEY","homepage":"https://stayingapi.com"},"hermes":{"tags":["google-hotels","google-hotels-api","availability","calendar","travel","accommodation"],"category":"travel"}}
 ---
 
 # Google Hotels availability
@@ -23,7 +23,7 @@ Check day-by-day availability for a known Google Hotels listing — the booking 
 
 ## Setup
 
-If `$SCOUTINGAPI_KEY` is not set, read [references/auth-setup.md](references/auth-setup.md) and follow it to get and store the key. A `scout_test_` sandbox key works for evaluation at zero cost.
+If `$STAYINGAPI_KEY` is not set, read [references/auth-setup.md](references/auth-setup.md) and follow it to get and store the key. A `stay_test_` sandbox key works for evaluation at zero cost.
 
 ## When to use this skill
 
@@ -41,10 +41,10 @@ If `$SCOUTINGAPI_KEY` is not set, read [references/auth-setup.md](references/aut
 
 Every request needs:
 
-- **Authorization:** `Bearer $SCOUTINGAPI_KEY`
+- **Authorization:** `Bearer $STAYINGAPI_KEY`
 - **User-Agent:** your agent's name (e.g. `ClaudeCode/1.0`).
 
-Base URL: `https://api.scoutingapi.com/v1`.
+Base URL: `https://api.stayingapi.com/v1`.
 
 ## Tools
 
@@ -63,11 +63,11 @@ Key parameters:
 
 ## MCP (no key pasted into the agent)
 
-On an MCP-capable runtime, connect `https://mcp.scoutingapi.com/mcp` (OAuth 2.1 + PKCE) and use: `check_availability`.
+On an MCP-capable runtime, connect `https://mcp.stayingapi.com/mcp` (OAuth 2.1 + PKCE) and use: `check_availability`.
 
 ## The cross-OTA advantage
 
-ScoutingAPI is **cross-platform**: Google Hotels data comes back in the *same unified schema* as Airbnb, Booking.com, Vrbo and Google Hotels, and the price-compare tool returns a computed **min** and **median** across every OTA — something a single-platform wrapper can't do.
+StayingAPI is **cross-platform**: Google Hotels data comes back in the *same unified schema* as Airbnb, Booking.com, Vrbo and Google Hotels, and the price-compare tool returns a computed **min** and **median** across every OTA — something a single-platform wrapper can't do.
 
 ## Async & partial failures
 
@@ -75,12 +75,12 @@ A live call that has to scrape returns `202` + a `jobId`; poll `GET /v1/jobs/{jo
 
 ## Credits
 
-Number-free by design — **failed, empty and blocked calls are never billed**, and `scout_test_` sandbox calls are always free. Current costs: <https://scoutingapi.com/pricing> · full contract: <https://api.scoutingapi.com/openapi.json>.
+Number-free by design — **failed, empty and blocked calls are never billed**, and `stay_test_` sandbox calls are always free. Current costs: <https://stayingapi.com/pricing> · full contract: <https://api.stayingapi.com/openapi.json>.
 
 ## Trademark
 
-ScoutingAPI is an independent service and is not affiliated with, endorsed by, or sponsored by Google Hotels. Google Hotels is a trademark of its respective owner.
+StayingAPI is an independent service and is not affiliated with, endorsed by, or sponsored by Google Hotels. Google Hotels is a trademark of its respective owner.
 
 ---
 
-**Get your free key → https://scoutingapi.com/signup** · Docs: https://scoutingapi.com/docs
+**Get your free key → https://stayingapi.com/signup** · Docs: https://stayingapi.com/docs

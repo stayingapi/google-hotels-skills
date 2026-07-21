@@ -1,16 +1,16 @@
 {
   "name": "google-hotels-skills",
   "version": "1.0.0",
-  "description": "Agent skills for Google Hotels data via ScoutingAPI.",
-  "homepage": "https://github.com/scoutingapi/google-hotels-skills",
+  "description": "Agent skills for Google Hotels data via StayingAPI.",
+  "homepage": "https://github.com/stayingapi/google-hotels-skills",
   "repository": {
     "type": "git",
-    "url": "https://github.com/scoutingapi/google-hotels-skills.git"
+    "url": "https://github.com/stayingapi/google-hotels-skills.git"
   },
   "bugs": {
-    "url": "https://github.com/scoutingapi/google-hotels-skills/issues"
+    "url": "https://github.com/stayingapi/google-hotels-skills/issues"
   },
-  "author": "ScoutingAPI",
+  "author": "StayingAPI",
   "license": "MIT-0",
   "keywords": [
     "google-hotels",
