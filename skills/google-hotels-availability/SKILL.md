@@ -17,7 +17,7 @@ tags: ["google-hotels", "google-hotels-api", "availability", "calendar", "travel
 metadata: {"openclaw":{"emoji":"📅","requires":{"env":["STAYINGAPI_KEY"]},"primaryEnv":"STAYINGAPI_KEY","homepage":"https://stayingapi.com"},"hermes":{"tags":["google-hotels","google-hotels-api","availability","calendar","travel","accommodation"],"category":"integrations"}}
 ---
 
-# Google Hotels availability
+# Google Hotels Availability
 
 Check day-by-day availability for a known Google Hotels listing — the booking calendar over any date window.
 

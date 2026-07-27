@@ -42,12 +42,12 @@ cp -r google-hotels-skills/skills/google-hotels-full ~/.claude/skills/
 
 | Skill | Purpose |
 |---|---|
-| [`google-hotels-search`](skills/google-hotels-search) | Google Hotels search |
-| [`google-hotels-availability`](skills/google-hotels-availability) | Google Hotels availability |
+| [`google-hotels-search`](skills/google-hotels-search) | Google Hotels Search |
+| [`google-hotels-availability`](skills/google-hotels-availability) | Google Hotels Availability |
 | [`google-hotels-reviews`](skills/google-hotels-reviews) | Google Hotels reviews — not available (use another platform) |
-| [`google-hotels-prices`](skills/google-hotels-prices) | Google Hotels prices & cross-OTA comparison |
-| [`google-hotels-full`](skills/google-hotels-full) | Google Hotels — complete toolkit |
-| [`google-hotels-compare`](skills/google-hotels-compare) | Google Hotels cross-OTA comparison |
+| [`google-hotels-prices`](skills/google-hotels-prices) | Google Hotels Prices & Cross-OTA Comparison |
+| [`google-hotels-full`](skills/google-hotels-full) | Google Hotels — Complete Toolkit |
+| [`google-hotels-compare`](skills/google-hotels-compare) | Google Hotels Cross-OTA Comparison |
 
 Install `google-hotels-full` for broad coverage; install a focused skill when you want a minimal tool surface.
 

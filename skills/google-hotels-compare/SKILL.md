@@ -17,7 +17,7 @@ tags: ["google-hotels", "price-comparison", "cross-ota", "metasearch", "travel"]
 metadata: {"openclaw":{"emoji":"⚖️","requires":{"env":["STAYINGAPI_KEY"]},"primaryEnv":"STAYINGAPI_KEY","homepage":"https://stayingapi.com"},"hermes":{"tags":["google-hotels","price-comparison","cross-ota","metasearch","travel"],"category":"integrations"}}
 ---
 
-# Google Hotels cross-OTA comparison
+# Google Hotels Cross-OTA Comparison
 
 Rate-shop one hotel through the Google Hotels backbone: StayingAPI returns the offers it can resolve for the property, normalized, with a computed lowest and median over those offers. Check `offers.length` — coverage ranges from several OTA rates down to a single aggregated-lowest rate.
 

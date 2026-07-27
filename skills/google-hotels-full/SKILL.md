@@ -17,7 +17,7 @@ tags: ["google-hotels", "google-hotels-api", "search", "availability", "price-co
 metadata: {"openclaw":{"emoji":"🧰","requires":{"env":["STAYINGAPI_KEY"]},"primaryEnv":"STAYINGAPI_KEY","homepage":"https://stayingapi.com"},"hermes":{"tags":["google-hotels","google-hotels-api","search","availability","price-comparison"],"category":"integrations"}}
 ---
 
-# Google Hotels — complete toolkit
+# Google Hotels — Complete Toolkit
 
 The everything skill for Google Hotels: search, availability, price and cross-OTA price comparison — one key, one schema. Install the focused skills instead when you want a minimal tool surface.
 

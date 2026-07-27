@@ -17,7 +17,7 @@ tags: ["google-hotels", "google-hotels-api", "price", "price-comparison", "cross
 metadata: {"openclaw":{"emoji":"💲","requires":{"env":["STAYINGAPI_KEY"]},"primaryEnv":"STAYINGAPI_KEY","homepage":"https://stayingapi.com"},"hermes":{"tags":["google-hotels","google-hotels-api","price","price-comparison","cross-ota","travel","accommodation"],"category":"integrations"}}
 ---
 
-# Google Hotels prices & cross-OTA comparison
+# Google Hotels Prices & Cross-OTA Comparison
 
 Get a real Google Hotels price quote — then compare the same property against the offers StayingAPI resolves for it, with a computed min and median over those offers. Coverage varies by property: sometimes several OTA rates, sometimes a single aggregated-lowest rate.
 

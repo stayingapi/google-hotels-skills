@@ -17,7 +17,7 @@ tags: ["google-hotels", "google-hotels-api", "search", "vacation-rental", "trave
 metadata: {"openclaw":{"emoji":"🔍","requires":{"env":["STAYINGAPI_KEY"]},"primaryEnv":"STAYINGAPI_KEY","homepage":"https://stayingapi.com"},"hermes":{"tags":["google-hotels","google-hotels-api","search","vacation-rental","travel","accommodation"],"category":"integrations"}}
 ---
 
-# Google Hotels search
+# Google Hotels Search
 
 Search live Google Hotels stays via [StayingAPI](https://stayingapi.com) — one call, the same unified schema you use for Airbnb, Booking.com, Vrbo and Google Hotels.
 
