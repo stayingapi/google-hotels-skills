@@ -44,7 +44,7 @@ cp -r google-hotels-skills/skills/google-hotels-full ~/.claude/skills/
 |---|---|
 | [`google-hotels-search`](skills/google-hotels-search) | Google Hotels search |
 | [`google-hotels-availability`](skills/google-hotels-availability) | Google Hotels availability |
-| [`google-hotels-reviews`](skills/google-hotels-reviews) | Google Hotels reviews |
+| [`google-hotels-reviews`](skills/google-hotels-reviews) | Google Hotels reviews — not available (use another platform) |
 | [`google-hotels-prices`](skills/google-hotels-prices) | Google Hotels prices & cross-OTA comparison |
 | [`google-hotels-full`](skills/google-hotels-full) | Google Hotels — complete toolkit |
 | [`google-hotels-compare`](skills/google-hotels-compare) | Google Hotels cross-OTA comparison |
