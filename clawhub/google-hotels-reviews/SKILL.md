@@ -1,6 +1,6 @@
 ---
 name: google-hotels-reviews
-description: "Google Hotels review TEXT is not available through StayingAPI — /v1/reviews returns 400 platform_not_enabled for google. This skill tells an agent what to use instead: the aggregate rating from /v1/search, or reviews from Booking.com, Airbnb or Vrbo. Powered by StayingAPI."
+description: "Google Hotels review TEXT is not available through StayingAPI, /v1/reviews returns 400 platform_not_enabled for google. This skill tells an agent what to use instead: the aggregate rating from /v1/search, or reviews from Booking.com, Airbnb or Vrbo. Powered by StayingAPI (stayingapi.com)."
 version: "1.0.0"
 license: MIT-0
 author: StayingAPI
@@ -11,13 +11,13 @@ compatibility: Requires internet access to reach api.stayingapi.com. No addition
 required_environment_variables:
   - name: STAYINGAPI_KEY
     prompt: Your StayingAPI key (starts with stay_)
-    help: Free key at https://stayingapi.com/signup — no card. A stay_test_ sandbox key returns fixtures at zero cost.
+    help: 300 free credits to start, no card. Sign up at https://stayingapi.com/signup. A stay_test_ sandbox key returns fixtures at zero cost.
     required_for: all API requests
-tags: ["google-hotels", "google-hotels-api", "reviews", "ratings", "travel", "accommodation"]
-metadata: {"openclaw":{"emoji":"🚫","requires":{"env":["STAYINGAPI_KEY"]},"primaryEnv":"STAYINGAPI_KEY","homepage":"https://stayingapi.com"},"hermes":{"tags":["google-hotels","google-hotels-api","reviews","ratings","travel","accommodation"],"category":"integrations"}}
+tags: ["stayingapi", "google-hotels", "google-hotels-api", "reviews", "ratings", "travel", "accommodation"]
+metadata: {"openclaw":{"emoji":"🚫","requires":{"env":["STAYINGAPI_KEY"]},"primaryEnv":"STAYINGAPI_KEY","homepage":"https://stayingapi.com"},"hermes":{"tags":["stayingapi","google-hotels","google-hotels-api","reviews","ratings","travel","accommodation"],"category":"integrations"}}
 ---
 
-# Google Hotels reviews — not available (use another platform)
+# Google Hotels reviews, not available (use another platform)
 
 **Google Hotels does not expose review text through StayingAPI.** This skill exists so an agent asked for Google Hotels reviews gives the right answer immediately instead of retrying a call that always fails.
 
@@ -103,7 +103,7 @@ number of attempts. A tight loop hits `429 rate_limit_exceeded` (120 requests/mi
 
 ## Credits
 
-Number-free by design — **failed, empty and blocked calls are never billed**, and `stay_test_` sandbox calls are always free. Current costs: <https://stayingapi.com/pricing> · full contract: <https://api.stayingapi.com/openapi.json>.
+Number-free by design: **failed, empty and blocked calls are never billed**, and `stay_test_` sandbox calls are always free. Current costs: <https://stayingapi.com/pricing> · full contract: <https://api.stayingapi.com/openapi.json>.
 
 ## Trademark
 
@@ -111,4 +111,4 @@ StayingAPI is an independent service and is not affiliated with, endorsed by, or
 
 ---
 
-**Get your free key → https://stayingapi.com/signup** · Docs: https://stayingapi.com/docs
+**300 free credits to start, no card: https://stayingapi.com/signup** · Docs: https://stayingapi.com/docs
