@@ -51,10 +51,10 @@ Base URL: `https://api.stayingapi.com/v1`.
 
 ### `GET /v1/search`
 
-Discover properties matching a location, dates, occupancy and filters across one or more platforms. Results from every requested platform are normalized to the same Property shape and merged into a single, cursor-paginated list. This is the breadth / funnel endpoint — and the clearest demonstration of "one schema, every platform".
+Discover properties matching a location, dates, occupancy and filters across one or more platforms. Results from every requested platform are normalized to the same Property shape and merged into a single list: up to `limit` (max 40) results per platform per call. Search does not paginate; there are no further pages. This is the breadth / funnel endpoint — and the clearest demonstration of "one schema, every platform".
 
 Key parameters:
-- `location` — **Required.** Place name ("Split, HR") or "lat,lng".
+- `location` — **Required.** A destination: a city or area ("Split, Croatia"). Required. Not a property name or street address: to look up a specific property, use /v1/listing or /v1/price with its URL or id. Coordinates are not accepted (free 400).
 - `checkIn` — YYYY-MM-DD; required if checkOut given; not in the past.
 - `checkOut` — YYYY-MM-DD; required if checkIn given; must be after checkIn.
 - `adults` — ≥ 1.
@@ -64,15 +64,15 @@ Key parameters:
 
 ### `GET /v1/availability`
 
-Get day-by-day availability for a known listing (or a batch of listings) on one platform over a date window. Each day reports whether it is available, its minimum-night requirement, and whether check-in / check-out / booking is allowed.
+Get day-by-day availability for a known listing (or a batch of listings) on one platform over a date window. Each day reports whether it is available, its minimum-night requirement, and whether check-in / check-out / booking is allowed, where the platform states them; a rule the platform does not give is null, never a guess.
 
 Key parameters:
 - `platform` — **Required.** vrbo | booking | airbnb | google. Single platform (not a fan-out endpoint). Use the API value, not the brand name — "booking", not "booking-com"; "google", not "google-hotels".
-- `listingId` — A single listing id on platform.
-- `listingIds[]` — A batch of listing ids on platform.
-- `url` — Full listing URL (alternative to an id).
+- `listingId` — A single listing id on platform. For Airbnb, a pasted room URL (any Airbnb domain) is also accepted and reduced to the numeric id; anything else non-numeric returns 400 invalid_parameter. For Vrbo, pass the /v1/search platformListingId (e.g. 34181835), or the search result's url, which carries it as expediaPropertyId=. The number in a vrbo.com address (e.g. 697532 in https://www.vrbo.com/697532) is a different id that availability cannot look up: an address without expediaPropertyId, or a code such as 4768392ha, is rejected with 400 invalid_parameter (free).
+- `listingIds[]` — A batch of listing ids on platform. Airbnb, Booking.com and Google Hotels accept one listing per call (more returns 400 invalid_parameter, free; send one call per listing). For Vrbo, each element follows the listingId rule, and at most 12 listings per call (more returns 400 invalid_parameter, free; split the call).
+- `country` — ISO-3166 alpha-2 country (e.g. gb). Booking.com: a bare slug (the platformListingId /v1/search returns) is ambiguous across countries, so pass the search result's location.country here — or a "{country}/{slug}" id / the full booking.com/hotel/{country}/{slug}.html URL. Without it a bare Booking slug returns 400 needs_country. Ignored by other platforms.
+- `url` — Full listing URL (alternative to an id). For Vrbo it must carry expediaPropertyId= (every /v1/search result url does); otherwise 400 invalid_listing_url.
 - `startDate` — **Required.** YYYY-MM-DD; not in the past.
-- `endDate` — **Required.** After startDate; window ≤ 365 days.
 
 ### `GET /v1/price`
 
@@ -80,11 +80,11 @@ Quote one listing for specific dates and occupancy. Pass the platform-native pla
 
 Key parameters:
 - `platform` — **Required.** vrbo | booking | airbnb | google.
-- `listingId` — **Required.** Platform-native id from /v1/search platformListingId — numeric (Airbnb/Vrbo) or a slug string (Booking.com/Google). Or pass a url.
+- `listingId` — **Required.** Platform-native id from /v1/search platformListingId — numeric (Airbnb/Vrbo) or a slug string (Booking.com/Google). For Airbnb, a pasted room URL (any Airbnb domain) is also accepted and reduced to the numeric id; anything else non-numeric returns 400 invalid_parameter. For Vrbo, the /v1/search platformListingId (or the search result url) is the most reliable. A vrbo.com listing code or address (e.g. 4844721ha) also works, but our provider first has to translate it into a property id; that step can be rate limited (and some old codes never resolve), returning a retryable failure at no charge.
+- `country` — ISO-3166 alpha-2 country (e.g. gb). Booking.com: a bare slug (the platformListingId /v1/search returns) is ambiguous across countries, so pass the search result's location.country here — or a "{country}/{slug}" id / the full booking.com/hotel/{country}/{slug}.html URL. Without it a bare Booking slug returns 400 needs_country. Ignored by other platforms.
 - `checkIn` — **Required.** YYYY-MM-DD; not in the past.
 - `checkOut` — **Required.** Must be after checkIn.
 - `adults` — ≥ 1.
-- `children` — ≥ 0.
 
 ### `GET /v1/price-compare`
 
@@ -131,7 +131,8 @@ StayingAPI is **cross-platform**: Google Hotels data comes back in the *same uni
 
 A live call that has to scrape returns `202` with `data.jobId`, `data.pollUrl` and
 `data.estimatedSeconds` (the `202` itself charges 0). Poll `GET /v1/jobs/{jobId}` (free)
-until `data.status` is TERMINAL — `completed` **or** `failed`.
+until `data.status` is TERMINAL — `completed` **or** `failed`. `estimatedSeconds` is a
+typical duration, not a deadline: Booking.com jobs can take 2–4 minutes, so don't give up early.
 
 - **`completed`** → the payload is at `data.result` (the same schema the sync call returns;
   `data` itself is just `{jobId, result, status}`). `meta` carries `partial`,
@@ -149,7 +150,7 @@ number of attempts. A tight loop hits `429 rate_limit_exceeded` (120 requests/mi
 
 ## Known limitations
 
-- **Pagination:** `limit`/`cursor` are accepted where documented, but availability depends on the endpoint and the upstream source — treat `meta.pagination` as authoritative and stop when `hasMore` is false or `nextCursor` is null.
+- **Pagination:** list endpoints return one page per call (search: up to `limit` per platform, max 40; reviews: up to `limit`, max 100). A `cursor` is a free 400 `invalid_cursor`.
 - **Externally-sourced ids:** a Vrbo id obtained somewhere other than `/v1/search` may not resolve upstream and can produce a failed job (`all_actors_failed`). Prefer ids from `/v1/search` (`platformListingId`).
 - **Platform gaps:** see the support matrix above — `google` has no listing or reviews endpoint.
 

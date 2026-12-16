@@ -90,7 +90,8 @@ StayingAPI is **cross-platform**: Google Hotels data comes back in the *same uni
 
 A live call that has to scrape returns `202` with `data.jobId`, `data.pollUrl` and
 `data.estimatedSeconds` (the `202` itself charges 0). Poll `GET /v1/jobs/{jobId}` (free)
-until `data.status` is TERMINAL — `completed` **or** `failed`.
+until `data.status` is TERMINAL — `completed` **or** `failed`. `estimatedSeconds` is a
+typical duration, not a deadline: Booking.com jobs can take 2–4 minutes, so don't give up early.
 
 - **`completed`** → the payload is at `data.result` (the same schema the sync call returns;
   `data` itself is just `{jobId, result, status}`). `meta` carries `partial`,
@@ -108,7 +109,7 @@ number of attempts. A tight loop hits `429 rate_limit_exceeded` (120 requests/mi
 
 ## Known limitations
 
-- **Pagination:** `limit`/`cursor` are accepted where documented, but availability depends on the endpoint and the upstream source — treat `meta.pagination` as authoritative and stop when `hasMore` is false or `nextCursor` is null.
+- **Pagination:** list endpoints return one page per call (search: up to `limit` per platform, max 40; reviews: up to `limit`, max 100). A `cursor` is a free 400 `invalid_cursor`.
 - **Externally-sourced ids:** a Vrbo id obtained somewhere other than `/v1/search` may not resolve upstream and can produce a failed job (`all_actors_failed`). Prefer ids from `/v1/search` (`platformListingId`).
 - **Platform gaps:** see the support matrix above — `google` has no listing or reviews endpoint.
 

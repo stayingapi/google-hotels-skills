@@ -53,11 +53,11 @@ Quote one listing for specific dates and occupancy. Pass the platform-native pla
 
 Key parameters:
 - `platform` — **Required.** vrbo | booking | airbnb | google.
-- `listingId` — **Required.** Platform-native id from /v1/search platformListingId — numeric (Airbnb/Vrbo) or a slug string (Booking.com/Google). Or pass a url.
+- `listingId` — **Required.** Platform-native id from /v1/search platformListingId — numeric (Airbnb/Vrbo) or a slug string (Booking.com/Google). For Airbnb, a pasted room URL (any Airbnb domain) is also accepted and reduced to the numeric id; anything else non-numeric returns 400 invalid_parameter. For Vrbo, the /v1/search platformListingId (or the search result url) is the most reliable. A vrbo.com listing code or address (e.g. 4844721ha) also works, but our provider first has to translate it into a property id; that step can be rate limited (and some old codes never resolve), returning a retryable failure at no charge.
+- `country` — ISO-3166 alpha-2 country (e.g. gb). Booking.com: a bare slug (the platformListingId /v1/search returns) is ambiguous across countries, so pass the search result's location.country here — or a "{country}/{slug}" id / the full booking.com/hotel/{country}/{slug}.html URL. Without it a bare Booking slug returns 400 needs_country. Ignored by other platforms.
 - `checkIn` — **Required.** YYYY-MM-DD; not in the past.
 - `checkOut` — **Required.** Must be after checkIn.
 - `adults` — ≥ 1.
-- `children` — ≥ 0.
 
 ### `GET /v1/price-compare`
 
@@ -102,7 +102,8 @@ StayingAPI is **cross-platform**: Google Hotels data comes back in the *same uni
 
 A live call that has to scrape returns `202` with `data.jobId`, `data.pollUrl` and
 `data.estimatedSeconds` (the `202` itself charges 0). Poll `GET /v1/jobs/{jobId}` (free)
-until `data.status` is TERMINAL — `completed` **or** `failed`.
+until `data.status` is TERMINAL — `completed` **or** `failed`. `estimatedSeconds` is a
+typical duration, not a deadline: Booking.com jobs can take 2–4 minutes, so don't give up early.
 
 - **`completed`** → the payload is at `data.result` (the same schema the sync call returns;
   `data` itself is just `{jobId, result, status}`). `meta` carries `partial`,
@@ -120,7 +121,7 @@ number of attempts. A tight loop hits `429 rate_limit_exceeded` (120 requests/mi
 
 ## Known limitations
 
-- **Pagination:** `limit`/`cursor` are accepted where documented, but availability depends on the endpoint and the upstream source — treat `meta.pagination` as authoritative and stop when `hasMore` is false or `nextCursor` is null.
+- **Pagination:** list endpoints return one page per call (search: up to `limit` per platform, max 40; reviews: up to `limit`, max 100). A `cursor` is a free 400 `invalid_cursor`.
 - **Externally-sourced ids:** a Vrbo id obtained somewhere other than `/v1/search` may not resolve upstream and can produce a failed job (`all_actors_failed`). Prefer ids from `/v1/search` (`platformListingId`).
 - **Platform gaps:** see the support matrix above — `google` has no listing or reviews endpoint.
 
