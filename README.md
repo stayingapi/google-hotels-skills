@@ -4,13 +4,13 @@
 
 StayingAPI is a hotel and vacation rental data API for apps and AI agents.
 
-**Agent skills for Google Hotels data** — search, availability, prices, cross-OTA price comparison and reviews, from any AI agent, over the [StayingAPI](https://stayingapi.com) REST API and hosted MCP server.
+**Agent skills for Google Hotels data** — search, availability (open dates), prices and cross-OTA price comparison, from any AI agent, over the [StayingAPI](https://stayingapi.com) REST API and hosted MCP server.
 
 Works with **OpenClaw** (ClawdBot/Moltbot), **Hermes Agent**, **Claude Code**, **Cursor**, **Cline**, **Codex**, and any agent that supports the [Agent Skills](https://skills.sh) format. Free tier, no credit card, and a `stay_test_` sandbox that returns fixtures at zero cost.
 
 ## Install
 
-Most users want **google-hotels-full** — it covers search, availability, listing, price, cross-OTA comparison and reviews in one skill.
+Most users want **google-hotels-full** — it covers search, availability, price and cross-OTA comparison in one skill (Google Hotels has no listing detail or reviews).
 
 **OpenClaw (ClawdBot/Moltbot), via ClawHub:**
 ```bash
