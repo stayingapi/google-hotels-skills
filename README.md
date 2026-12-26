@@ -92,5 +92,5 @@ Part of the StayingAPI open resource set — one unified accommodation-data API 
 
 **Get your free key — no card → <https://stayingapi.com/signup>** · [Docs](https://stayingapi.com/docs) · [Pricing](https://stayingapi.com/pricing) · [Status](https://status.stayingapi.com)
 
-Built with [StayingAPI](https://stayingapi.com) — trusted, ToS-clean, real-time accommodation data across Airbnb, Booking.com, Vrbo and Google Hotels, normalized to one schema. REST + a native MCP server.
+Built with [StayingAPI](https://stayingapi.com): live accommodation data across Airbnb, Booking.com, Vrbo, Google Hotels and Expedia, normalized to one schema. REST + a native MCP server.
 > StayingAPI is an independent service and is not affiliated with or endorsed by Google Hotels. Google Hotels is a trademark of its respective owner.
